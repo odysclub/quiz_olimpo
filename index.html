@@ -667,11 +667,11 @@ function closing(){return '<div class="close">'+seal()+'<h3>O Olimpo tá pronto.
 function checkout(key){
   tk('checkout_click',key);
   px('track','InitiateCheckout',{value:({olimpo:19.9,combo:29.9,tita:49.9})[key]||0,currency:'BRL',content_name:key});
+  const u=LINKS[key]+(location.search||'');
+  if(LIVE){location.href=u;return}
   const ov=document.createElement('div');ov.className='ck-ov';
-  ov.innerHTML='<div class="box"><img class="cm" src="'+POSE.com+'" alt=""><div class="ring" id="rg"><b id="rp">0%</b></div><h2>Parabéns pela tua decisão!</h2><p>Tô preparando o teu acesso. Em instantes o teu plano de 12 semanas é teu.</p><div class="gar">Lembra: se em 7 dias tu sentir que não é pra ti, devolvemos 100% do teu investimento.</div></div>';
-  document.body.append(ov);let p=0;
-  const t=setInterval(()=>{p=Math.min(100,p+(p<70?3:p<92?1.5:.7));document.getElementById('rg').style.setProperty('--p',p+'%');document.getElementById('rp').textContent=Math.floor(p)+'%';
-   if(p>=100){clearInterval(t);const u=LINKS[key]+(location.search||'');if(LIVE){location.href=u}else{ov.querySelector('p').textContent='Prévia: aqui o checkout abre (links da Cakto já ligados). Toca pra voltar.';ov.onclick=()=>ov.remove()}}},60);
+  ov.innerHTML='<div class="box"><h2>Prévia</h2><p>Aqui o checkout abre direto (link da Cakto já ligado). Toca pra voltar.</p></div>';
+  ov.onclick=()=>ov.remove();document.body.append(ov);
 }
 function chart(){
   const P=[[30,142],[110,118],[210,80],[310,26]];
