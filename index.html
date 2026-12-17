@@ -32,6 +32,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end}.bc{display:grid;gap:6px;justify-items:center}.bt{width:100%;height:84px;background:#0a1226;border-radius:8px;display:flex;align-items:flex-end;overflow:hidden}.bt i{display:block;width:100%;height:0;background:linear-gradient(180deg,#5cc8ff,#2f7bff);box-shadow:0 0 14px rgb(47 123 255/.8)}.bc span{font-size:9.5px;font-weight:800;color:#8fa3cc;text-align:center}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}.stats div{background:#000;border:1px solid #17233f;border-radius:14px;padding:10px 4px;display:grid;gap:2px}.stats b{font-size:28px;font-weight:900;font-style:italic;color:#fff;text-shadow:0 0 14px rgb(47 123 255/.9);font-variant-numeric:tabular-nums}.stats span{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:#8fa3cc}
 </style>
+<script>window.__PX=true;if(window.__PX){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','3293232964400167');fbq('track','PageView')}
+function px(t,n,d){try{if(window.__PX&&window.fbq)fbq(t,n,d||{})}catch(e){}}</script>
 </head>
 <body>
 <style>
@@ -494,7 +496,7 @@ function brk(s){
   const pills='<ul class="pills">'+(s.chips||[]).map(c=>'<li>'+c+'</li>').join('')+'</ul>';
   const top=(s.intro||s.proof)?'':'<div class="stagebox">'+pose(s.pose||'c')+'<ul class="chips">'+s.chips.map(c=>'<li>'+c+'</li>').join('')+'</ul></div>';
   st.innerHTML=top+'<h1 class="t">'+s.t+'</h1><p class="sub">'+s.s+'</p>'+(s.proof?proof():'')+(s.intro?pills+'<div class="ba"><img src="'+VSL+'" alt="Antes e depois de um aluno"></div>':'')+'<button class="btn pulse" id="go">'+(s.btn||'Continuar')+'</button>';
-  document.getElementById('go').onclick=()=>{i++;show()};if(s.proof)startProof();
+  document.getElementById('go').onclick=()=>{if(s.intro)px('trackCustom','QuizStart');i++;show()};if(s.proof)startProof();
 }
 function load(){
   cnt.textContent='Analisando';prog(NQ);
@@ -536,6 +538,7 @@ function faq(){const Q=[['Funciona pra quem tá começando?','Sim. O plano come�
 return '<div class="faq"><h3>Ficou com <span style="color:#5c9bff">dúvida?</span></h3>'+Q.map(q=>'<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>').join('')+'</div>'}
 function closing(){return '<div class="close">'+seal()+'<h3>O Olimpo tá pronto. <span style="color:#5c9bff">Falta só tu começar.</span></h3><p class="sub" style="margin:0">Testa por 7 dias. Se tu entender que não é pra ti, devolvemos 100% do teu dinheiro.</p></div>'}
 function checkout(key){
+  px('track','InitiateCheckout',{value:({olimpo:19.9,combo:29.9,tita:49.9})[key]||0,currency:'BRL',content_name:key});
   const ov=document.createElement('div');ov.className='ck-ov';
   ov.innerHTML='<div class="box"><img class="cm" src="'+POSE.com+'" alt=""><div class="ring" id="rg"><b id="rp">0%</b></div><h2>Parabéns pela tua decisão!</h2><p>Tô preparando o teu acesso. Em instantes o teu plano de 12 semanas é teu.</p><div class="gar">Lembra: se em 7 dias tu sentir que não é pra ti, devolvemos 100% do teu investimento.</div></div>';
   document.body.append(ov);let p=0;
@@ -561,6 +564,7 @@ function pain(gym){
 function proof(){return '<div class="proof"><h3>Resultados de quem <span style="color:#5c9bff">já treina</span></h3><div class="pf" id="pf">'+RES.map((r,n)=>'<img src="'+r+'" alt="Antes e depois de aluno '+(n+1)+'"'+(n?'':' class="on"')+'>').join('')+'<div class="pn" id="pn"><i></i><span>'+NAMES[0]+'</span><em>aluno do Olimpo</em></div></div><div class="dots" id="pd">'+RES.map((r,n)=>'<i'+(n?'':' class="on"')+'></i>').join('')+'</div></div>'}
 let pt;function startProof(){clearInterval(pt);let k=0;const im=[...document.querySelectorAll('#pf img')],d=[...document.querySelectorAll('#pd i')];if(!im.length)return;pt=setInterval(()=>{k=(k+1)%im.length;im.forEach((e,n)=>e.classList.toggle('on',n===k));d.forEach((e,n)=>e.classList.toggle('on',n===k));const pn=document.querySelector('#pn span');if(pn)pn.textContent=NAMES[k]},3000)}
 function result(){
+  px('track','ViewContent',{content_name:'oferta'});
   prog(NQ);cnt.textContent='Teu resultado';document.body.classList.add('alr');
   const gym=ans.onde==='Na academia';
   const diag='<div class="diag"><div>Objetivo: <b>'+ans.obj+'</b></div><div>Maior trava: <b>'+ans.trava+'</b></div><div>Treina: <b>'+ans.onde.toLowerCase()+'</b>, '+ans.dias.toLowerCase()+' por semana</div></div>';
