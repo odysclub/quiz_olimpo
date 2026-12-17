@@ -37,7 +37,8 @@ function px(t,n,d){try{if(window.__PX&&window.fbq)fbq(t,n,d||{})}catch(e){}}
 function tk(kind,offer){try{if(!window.__PX)return;let sid=sessionStorage.getItem('qsid');if(!sid){sid=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));sessionStorage.setItem('qsid',sid)}
 const u=new URLSearchParams(location.search).get('utm_source');const b={site:'quiz',kind:kind,sid:sid,path:'/'};if(u)b.utm=u.slice(0,100);if(offer)b.offer=offer;
 const j=JSON.stringify(b),url='https://odysolympo.lovable.app/api/public/track';
-if(!(navigator.sendBeacon&&navigator.sendBeacon(url,j)))fetch(url,{method:'POST',body:j,keepalive:true,headers:{'Content-Type':'text/plain'}}).catch(()=>{})}catch(e){}}</script>
+if(!(navigator.sendBeacon&&navigator.sendBeacon(url,j)))fetch(url,{method:'POST',body:j,keepalive:true,headers:{'Content-Type':'text/plain'}}).catch(()=>{})}catch(e){}}
+tk('heartbeat');setInterval(()=>{if(!document.hidden)tk('heartbeat')},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tk('heartbeat')});</script>
 </head>
 <body>
 <style>
