@@ -349,6 +349,18 @@ body:before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;back
 .stage>.opts:not(.big2):not(.hasp) .opt{flex:1 1 0!important;height:auto!important;min-height:50px!important;max-height:72px!important}
 @media(max-height:780px){.stage>.opts:not(.big2):not(.hasp) .opt{min-height:44px!important;max-height:60px!important}.hit{font-size:15px!important;padding:10px 14px!important}.foot{padding:8px!important;gap:8px!important}.ph4 i{padding:6px 2px}.ph4 b{font-size:16px}.tk{gap:6px}.tk li{padding:8px 10px 8px 38px;font-size:14px}.stage{gap:12px}.sts b{font-size:28px}.sts div{padding:8px 4px}}
 @media(max-height:700px){.foot.fv-onde .fq3{display:none}.stage.hasp,.opts.hasp .opt{}.opts.hasp .opt{min-height:50px}.sub{font-size:14px}}
+.foot.fv-obj{gap:6px!important;margin:auto 0!important}
+.foot.fv-obj .fq{order:0;min-height:30px;display:grid;place-items:center;padding:6px 16px;border-radius:99px;border:1px solid #2f6bff;background:rgb(0 0 0/.9);font-size:15px!important;box-shadow:0 0 18px rgb(47 123 255/.55)}
+.bign{line-height:1;margin-top:6px}
+.bign b{font-size:68px;font-weight:900;font-style:italic;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-shadow:0 0 22px rgb(47 123 255),0 0 48px rgb(47 123 255/.7);display:inline-block;min-width:5.2ch}
+.foot.fv-obj .fr{font-size:15px!important;text-transform:uppercase;letter-spacing:.1em;font-weight:900!important;color:#b9c6dd}
+@media(max-height:780px){.bign b{font-size:54px}}
+.ph4 i{position:relative;animation:none!important;transition:none;overflow:hidden;color:#7f93b8}
+.ph4 i:after{content:'';position:absolute;inset:0;border-radius:inherit;background:rgb(47 107 255/.55);box-shadow:inset 0 0 0 1.5px #8fb6ff;opacity:0;animation:phl2 4s ease-in-out infinite;animation-delay:calc(var(--i)*1s)}
+.ph4 i b,.ph4 i u{position:relative;z-index:1;text-decoration:none;display:block;animation:phc 4s ease-in-out infinite;animation-delay:calc(var(--i)*1s)}
+@keyframes phc{0%,22%,100%{color:#7f93b8}6%,18%{color:#fff}}
+@keyframes phl2{0%,22%,100%{opacity:0}6%,18%{opacity:1}}
+.ph4 i{contain:layout paint}
 </style>
 <canvas class="fx" id="fx" aria-hidden="true"></canvas>
 <div class="glass" aria-hidden="true"></div>
@@ -420,10 +432,10 @@ function show(){
   const ft=document.createElement('div');ft.className='foot fv-'+s.k;st.append(ft);
   clearInterval(window._fq);
   const FV={
-   obj:()=>{ft.innerHTML='<div class="fr"><span class="live"></span><span><b id="fc">0</b> clientes já usam o app</span></div><div class="fq" id="fq">Disciplina hoje.</div>';
-     const el=ft.querySelector('#fc'),t0=performance.now(),N=1500;const up=t=>{const v=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-v,3);el.textContent='+'+Math.round(e*N).toLocaleString('pt-BR');if(v<1)requestAnimationFrame(up)};requestAnimationFrame(up);
+   obj:()=>{ft.innerHTML='<div class="fq" id="fq">Disciplina hoje.</div><div class="bign"><b id="fc">+0</b></div><div class="fr"><span class="live"></span><span>clientes já usam o app</span></div>';
+     const el=ft.querySelector('#fc'),t0=performance.now(),N=1500;const up=t=>{const v=Math.min(1,(t-t0)/1500),e=1-Math.pow(1-v,3);el.textContent='+'+Math.round(e*N).toLocaleString('pt-BR');if(v<1)requestAnimationFrame(up)};requestAnimationFrame(up);
      const Q=['Disciplina hoje.','Evolução a cada semana.','Foco total no treino.','12 semanas, um novo nível.'];let qi=0;const fq=ft.querySelector('#fq');window._fq=setInterval(()=>{if(!document.body.contains(fq)){clearInterval(window._fq);return}fq.style.opacity=0;setTimeout(()=>{qi=(qi+1)%Q.length;fq.textContent=Q[qi];fq.style.opacity=1},300)},2600)},
-   tempo:()=>{ft.innerHTML='<div class="ph4"><i style="--i:0"><b>1</b>Preparação</i><i style="--i:1"><b>2</b>Força</i><i style="--i:2"><b>3</b>Hipertrofia</i><i style="--i:3"><b>4</b>Intensificação</i></div>'},
+   tempo:()=>{ft.innerHTML='<div class="ph4"><i style="--i:0"><b>1</b><u>Preparação</u></i><i style="--i:1"><b>2</b><u>Força</u></i><i style="--i:2"><b>3</b><u>Hipertrofia</u></i><i style="--i:3"><b>4</b><u>Intensificação</u></i></div>'},
    trava:()=>{ft.innerHTML='<div class="fq2">O Olimpo resolve isso</div><ul class="tk"><li style="--i:0">Treino periodizado, sem adivinhar</li><li style="--i:1">Progressão certa a cada semana</li></ul>'},
    onde:()=>{ft.innerHTML='<div class="sts"><div><b data-n="12">0</b><span>semanas</span></div><div><b data-n="4">0</b><span>fases</span></div><div><b data-n="48">0</b><span>sessões</span></div></div><div class="fq3">Tudo montado pra ti.</div>';
      ft.querySelectorAll('b[data-n]').forEach(el=>{const N=+el.dataset.n,t0=performance.now();const up=t=>{const v=Math.min(1,(t-t0)/1200);el.textContent=Math.round((1-Math.pow(1-v,3))*N);if(v<1)requestAnimationFrame(up)};requestAnimationFrame(up)})},
